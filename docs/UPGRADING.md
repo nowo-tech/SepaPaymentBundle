@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 2.4.1](#to-241)
 - [To 2.4.0](#to-240)
 - [To 2.3.1](#to-231)
 - [To 2.3.0](#to-230)
@@ -168,6 +169,16 @@
 - [Getting Help](#getting-help)
 
 ## Unreleased
+
+## To 2.4.1
+
+From **2.4.0**:
+
+```bash
+composer update nowo-tech/sepa-payment-bundle
+```
+
+No action. The generators take the contracts `EventDispatcherInterface` (a supertype of the component one), so a host on Symfony 8.2 no longer logs the autowiring-alias deprecation and a hand-built generator keeps working.
 
 ## To 2.4.0
 
