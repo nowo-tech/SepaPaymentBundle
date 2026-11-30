@@ -1,4 +1,16 @@
 {
+    "doctrine/deprecations": {
+        "version": "1.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "fdd756167454623e21f1d769c5b814b243782a67"
+        }
+    },
+    "nowo-tech/form-kit-bundle": {
+        "version": "v2.22.0"
+    },
     "nowo-tech/hot-reload-bundle": {
         "version": "v1.3.2"
     },
@@ -7,6 +19,9 @@
     },
     "nowo-tech/twig-inspector-bundle": {
         "version": "v1.0.3"
+    },
+    "nowo-tech/ui-kit-bundle": {
+        "version": "v2.63.0"
     },
     "phpunit/phpunit": {
         "version": "11.5",
@@ -115,6 +130,18 @@
         "files": [
             "config/packages/routing.yaml",
             "config/routes.yaml"
+        ]
+    },
+    "symfony/security-csrf": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "939ab3e95126f02c1d7a481abf72c40f810ea1cb"
+        },
+        "files": [
+            "config/packages/csrf_protection.yaml"
         ]
     },
     "symfony/translation": {
