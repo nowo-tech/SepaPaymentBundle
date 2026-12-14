@@ -24,6 +24,7 @@ This document describes the configuration options available for the SEPA Payment
 - [Examples](#examples)
   - [Basic Configuration](#basic-configuration)
   - [Multi-Currency Setup](#multi-currency-setup)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Overview
 
@@ -221,3 +222,28 @@ $transaction = new Transaction(
 );
 ```
 
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The bundle is a library of generators, parsers and validators that the host calls with its own data; it reads no
+database of its own. Every value below is either the default of an option the calling code can pass on each call
+(`DirectDebitGenerationOptions`, an explicit currency, the `$ttl` of `ValidationCacheInterface::set()`), a bound or
+check that protects the parsers and the generated files (**security controls**, fail-closed), or service wiring. None
+is a value a host would put in `.env` (no endpoint, credential, retention or sender): the format of a SEPA file is
+agreed with the bank and belongs with the code that builds it. A host that wants these values in an admin screen reads
+them itself and passes them per call. The bundle configuration holds no banking identifier (IBAN, BIC, creditor id):
+those always come from the calling code.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `default_currency` | string (ISO 4217) | `EUR` | no | yes | default of the per-call currency; SEPA generators accept only `EUR`, validated when the container is built |
+| `direct_debit.pain_version` | enum | `pain.008.001.09` | no | yes | default of `DirectDebitGenerationOptions` (per call); the message version is agreed with the bank |
+| `direct_debit.sequence_type_mode` | enum | `per_transaction` | no | yes | default of `DirectDebitGenerationOptions` (per call) |
+| `direct_debit.validate_xsd` | bool | `false` | no | yes | **security control**: XSD validation of every generated file (a stored value must never switch it off); per-call option |
+| `reports.max_size` | int (≥ 1) | `20971520` | no | yes | **security control**: largest bank report accepted before parsing (fail-closed bound on untrusted XML) |
+| `validation_cache.service` | string\|null | `null` | no | yes | compile-time wiring: the PSR-16 cache service, or no cache |
+| `validation_cache.ttl` | int (≥ 1) | `3600` | no | yes | default lifetime of a cached IBAN/BIC result, used only with `validation_cache.service` (cache wiring); per-call `$ttl` |
+
+The bundle owns no secret, stores nothing and makes no outbound request.
