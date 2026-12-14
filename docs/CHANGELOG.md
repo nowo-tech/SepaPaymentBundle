@@ -73,6 +73,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependency updates (2026-12) and the code/test fixes the new tool versions require; no runtime change.
 - Demo: Symfony 8.2.
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable (they
+  are defaults of per-call options, fail-closed security controls such as `reports.max_size` and
+  `direct_debit.validate_xsd`, or cache wiring), so the bundle has no settings port and no `runtime_settings` option.
+  No code change.
 
 ## [2.4.1] - 2026-11-29
 
