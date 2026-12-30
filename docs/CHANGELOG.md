@@ -72,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dependency updates (2026-12) and the code/test fixes the new tool versions require; no runtime change.
 - Demo: Symfony 8.2.
+- `MandateStatus::getValues()`: declare the `string` return type of the mapping closure (Rector); no behaviour change.
 
 ### Documentation
 
