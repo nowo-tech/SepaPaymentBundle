@@ -1725,7 +1725,7 @@ if ($parser->isValidDirectDebit($xml)) {
 }
 ```
 
-See [docs/USAGE.md](docs/USAGE.md) for complete examples.
+See [USAGE.md](USAGE.md) for complete examples.
 
 ## Upgrading to 0.0.12
 

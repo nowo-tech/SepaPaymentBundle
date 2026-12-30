@@ -57,6 +57,9 @@ See user stories US-01…US-05 in [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs
 - **FR-GEN-004 / FR-PARSE-003 / FR-MODEL-004**: Deprecated Remesa* classes MUST delegate to CreditTransfer equivalents until removal in 2.0.0.
 - **FR-PARSE-001 / FR-PARSE-002**: Parsers MUST extract header, payment info, and transactions from valid XML.
 - **FR-GEN-005**: The direct debit generator MUST accept per-call `DirectDebitGenerationOptions` (null = bundle config), write several `PmtInf` blocks (`PaymentInformationData`), pain.008.001.02 / .08 / .09 (`Pain008Version`), the sequence type per `SequenceTypeMode`, and an ISO 20022 generic initiating-party id (`PartyIdentification`).
+- **FR-MODEL-001**: Credit transfer data objects (`CreditTransferData`, `Transaction`).
+- **FR-MODEL-002**: Direct debit data objects (`DirectDebitData`, `DirectDebitTransaction`); one file holds one or more payment information blocks.
+- **FR-MODEL-003**: Mandate model: `Mandate`, the change entry `MandateHistory` and the `MandateStatus` enum.
 - **FR-MODEL-005**: `Amount` keeps transaction amounts as integer cents; decimal strings are read digit by digit, never through a float.
 
 ### Bank reports
@@ -68,8 +71,17 @@ See user stories US-01…US-05 in [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs
 
 ### Validation
 
-- **FR-VAL-001…010**: Service validators and cached decorators as mapped in inventory.
-- **FR-CONSTRAINT-001…005**: Symfony constraint attributes MUST delegate to service validators with translation keys under `NowoSepaPaymentBundle` domain.
+- **FR-VAL-001…010**: Service validators and cached decorators:
+  - FR-VAL-001: IBAN validator (`IbanValidator`).
+  - FR-VAL-002: BIC validator (`BicValidator`).
+  - FR-VAL-003: credit card validator, Luhn and card type (`CreditCardValidator`).
+  - FR-VAL-004: SEPA country list (`SepaCountryValidator`).
+  - FR-VAL-005: SEPA creditor identifier, MOD97-10 (`SepaCreditorIdentifierValidator`).
+  - FR-VAL-006: amount, currency and date rules (`SepaBusinessRulesValidator`).
+  - FR-VAL-007: SEPA character set sanitizing (`SepaStringSanitizer`).
+  - FR-VAL-009: cached IBAN validator (`CachedIbanValidator`).
+  - FR-VAL-010: cached BIC validator (`CachedBicValidator`).
+- **FR-CONSTRAINT-001…005**: Symfony constraint attributes MUST delegate to service validators with translation keys under `NowoSepaPaymentBundle` domain: `#[Iban]` (FR-CONSTRAINT-001), `#[Bic]` (FR-CONSTRAINT-002), `#[CreditCard]` (FR-CONSTRAINT-003), `#[SepaCountry]` (FR-CONSTRAINT-004) and `#[SepaCreditorIdentifier]` (FR-CONSTRAINT-005).
 - **FR-VAL-008**: XSD validation MUST support pain.001 and pain.008 when schema files are available and MUST restore the previous `libxml_use_internal_errors()` mode after each call.
 
 ### Mandates
@@ -80,7 +92,10 @@ See user stories US-01…US-05 in [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs
 
 ### Events, export, utilities
 
-- **FR-EVENT-001…003**: Before/after hooks for validation and generation MUST allow mutation or short-circuit where documented.
+- **FR-EVENT-001…003**: Before/after event classes:
+  - FR-EVENT-001: `BeforeValidationEvent` / `AfterValidationEvent`. The bundle never dispatches them (deprecated since 2.4.0, removed in 3.0).
+  - FR-EVENT-002: `BeforeCreditTransferGenerationEvent` / `AfterCreditTransferGenerationEvent`, dispatched by the credit transfer generator; listeners may replace the data or the XML.
+  - FR-EVENT-003: `BeforeDirectDebitGenerationEvent` / `AfterDirectDebitGenerationEvent`, the same for the direct debit generator.
 - **FR-EVENT-004**: 2.4.0 framework-free twins of the generation events (`Event/Generation/*`): plain objects, no Symfony base class (REQ-ARCH-001 rule 3).
 - **FR-EVENT-005**: `MandateService` dispatches `MandateCreated/Revoked/Suspended/Reactivated/SequenceTypeChanged` events (base `MandateEvent`) carrying ids and plain values only.
 - **FR-MASK-001**: `IbanMaskerInterface` / `IbanMasker` mask IBANs for display, logs and CSV exports (country code + check digits and at most the last 4 characters visible).
